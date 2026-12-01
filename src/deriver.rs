@@ -499,6 +499,31 @@ mod tests {
         assert_eq!(continuing, [false, true, true, true, false, false, false, false]);
     }
 
+    #[test]
+    fn only_code_decides_whether_a_doc_string_continues_it() {
+        let continuing = |input: &str, marked: &str| -> Vec<bool> {
+            let truth = Truth::read(marked, input).unwrap_or_else(|f| panic!("{f:?}"));
+            find_lines_in_a_doc_string(&truth).iter().map(|line| line.continues_code).collect()
+        };
+        let after_a_comment_and_a_blank_line = continuing(
+            "foo(  # note\n# more\n\n\"\"\"\na\n\"\"\"\n)\n",
+            "foo(  # note\n....  Cccccc\n# more\nCccccc\n\n\"\"\"\nSSS\na\ns\n\"\"\"\nZZZ\n)\n.\n",
+        );
+        assert_eq!(after_a_comment_and_a_blank_line, [false, false, false, true, true, true, false]);
+        let after_another_string = continuing(
+            "x = (\n\"\"\"a\"\"\"\n\"\"\"b\"\"\"\n)\n",
+            "x = (\n. . .\n\"\"\"a\"\"\"\nSSSsZZZ\n\"\"\"b\"\"\"\nSSSsZZZ\n)\n.\n",
+        );
+        assert_eq!(after_another_string, [false, true, true, false]);
+        let after_a_bracket_inside_a_comment = continuing(
+            "x = 1  # f(\n\"\"\"\na\n\"\"\"\n",
+            "x = 1  # f(\n. . .  Cccc\n\"\"\"\nSSS\na\ns\n\"\"\"\nZZZ\n",
+        );
+        assert_eq!(after_a_bracket_inside_a_comment, [false, false, false, false]);
+        let at_the_start_of_the_file = continuing("\"\"\"\na\n\"\"\"\n", "\"\"\"\nSSS\na\ns\n\"\"\"\nZZZ\n");
+        assert_eq!(at_the_start_of_the_file, [false, false, false]);
+    }
+
     fn read_the_corpus() -> Corpus {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("cases");
         Corpus::read(&dir).unwrap_or_else(|faults| {
