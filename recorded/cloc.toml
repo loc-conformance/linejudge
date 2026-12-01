@@ -1519,3 +1519,12 @@ same-as = "default"
 
 [answer.8060-form_feed_alone_on_a_line.docstring-as-code]
 counted = { lines = 4, code = 2, comments = 0, blanks = 2 }
+
+[answer.8070-byte_order_mark_before_a_comment.default]
+counted = { lines = 2, code = 1, comments = 1, blanks = 0 }
+
+[answer.8070-byte_order_mark_before_a_comment.stripstr]
+same-as = "default"
+
+[answer.8070-byte_order_mark_before_a_comment.docstring-as-code]
+counted = { lines = 2, code = 1, comments = 1, blanks = 0 }

@@ -487,3 +487,6 @@ is-known-failure = true
 counted = { lines = 4, code = 4, comments = 0, blanks = 0 }
 note = """
 a form feed is not whitespace to it, so each line holding only one counts as code"""
+
+[answer.8070-byte_order_mark_before_a_comment.default]
+counted = { lines = 2, code = 1, comments = 1, blanks = 0 }

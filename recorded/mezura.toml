@@ -751,3 +751,17 @@ counted = { lines = 4, code = 2, comments = 0, extra = 2 }
 
 [answer.8060-form_feed_alone_on_a_line.region]
 counted = { lines = 4, code = 2, comments = 0, blanks = 2 }
+
+[answer.8070-byte_order_mark_before_a_comment.content]
+is-known-failure = true
+counted = { lines = 2, code = 2, comments = 0, extra = 0 }
+note = """
+mezura keeps the byte order mark as part of the first line. Its bytes above ASCII are a word
+outside the comment, so the line counts as code. A U+FEFF that opens a later line does the same"""
+
+[answer.8070-byte_order_mark_before_a_comment.region]
+is-known-failure = true
+counted = { lines = 2, code = 2, comments = 0, blanks = 0 }
+note = """
+mezura keeps the byte order mark as part of the first line. Its bytes above ASCII are a word
+outside the comment, so the line counts as code. A U+FEFF that opens a later line does the same"""

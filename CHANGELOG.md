@@ -13,6 +13,10 @@ New:
 - Case 8060: a C line holding only a form feed, which is blank.
 - A form feed is on the marker alphabet of `truth.txt`, so a line holding one keeps it under
   itself, as a space or a tab does.
+- Case 8070: a C file whose first line, a comment, follows a UTF-8 byte order mark.
+- A byte order mark at the start of a case input is left out when the input is read, so the first
+  line is judged by what comes after it. The copy of that line in `truth.txt` keeps the mark, and
+  a copy that has lost it, or gained it, is refused.
 
 Fixes:
 
