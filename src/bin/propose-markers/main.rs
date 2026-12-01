@@ -271,7 +271,7 @@ fn write_truth(id: &str, items: &[Item]) -> Result<(), String> {
 }
 
 // A byte order mark is no byte of the first line, so it gets no column, but the copy keeps it, as
-// the reader asks.
+// `Truth::read` requires.
 fn propose_for(id: &str, items: &[Item], text: &str) -> Result<String, String> {
     let (mark, text) = match text.strip_prefix(BYTE_ORDER_MARK) {
         Some(rest) => (BYTE_ORDER_MARK.to_string(), rest),

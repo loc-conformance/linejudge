@@ -3,7 +3,8 @@
 //! Under a copy of every source line comes one marker character per character: `S` `s` `Z` for a
 //! string's opening symbol, its bytes and its closing symbol, `C` `c` `U` for a comment's, and `.`
 //! for a byte in neither. Whitespace outside a span stays as it is, and a blank line a span runs
-//! across carries a lone `s` or `c`.
+//! across carries a lone `s` or `c`. A byte order mark that opens the input stays on the copy of the
+//! first line and gets no marker.
 //!
 //! A tag opening a stretch of another language is marked `>` and the tag closing it `<`, with the
 //! language written past the markers of every line the opening tag covers. A region with no tag of
@@ -46,7 +47,7 @@ impl Truth {
         let (marked, copied) = strip_byte_order_mark(marked);
         if signed != copied {
             let (has, lacks) = match signed {
-                true => ("the input", "the copy of its first line"),
+                true => ("the input", "the copy of the first line"),
                 false => ("the copy of the first line", "the input"),
             };
             faults.push(format!(
