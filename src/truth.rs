@@ -12,7 +12,8 @@
 
 use crate::faults::Faults;
 
-const ALPHABET: &str = "SsZCcU.>< \t";
+// A form feed is whitespace, as the deriver reads it, so it stays as it is under its own line.
+const ALPHABET: &str = "SsZCcU.>< \t\x0c";
 // An encoding signature, not text. The copy of the first line keeps it so that an input that loses
 // it fails, but the line is judged by what comes after it.
 const BYTE_ORDER_MARK: char = '\u{feff}';
