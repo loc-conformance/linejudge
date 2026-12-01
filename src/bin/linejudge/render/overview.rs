@@ -555,10 +555,17 @@ mod tests {
             variations: Vec::new(),
         };
         let head = render_one_column_head(&counter).into_string();
-        assert!(
-            head.contains("mezura</a><span class=\"visually-hidden\">, </span></div>"),
-            "{head}"
-        );
+        let mut text = String::new();
+        let mut in_tag = false;
+        for c in head.chars() {
+            match c {
+                '<' => in_tag = true,
+                '>' => in_tag = false,
+                _ if !in_tag => text.push(c),
+                _ => {}
+            }
+        }
+        assert!(text.contains("mezura, v3.5.0"), "{head}");
     }
 
     #[test]
