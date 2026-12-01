@@ -224,6 +224,13 @@ fn say_what_a_condition_asks(condition: &Condition) -> String {
             "the line is nothing but spaces and tabs",
             "the line has more on it than spaces and tabs",
         ),
+        Predicate::ContinuesCode => (
+            "the line is inside a block that opened with three quotes at the start of a line, and \
+             the last line of code before it ends in an open bracket, a comma, or a backslash, \
+             comments left out",
+            "the line is not inside a block that opened with three quotes after a line of code \
+             ending in an open bracket, a comma, or a backslash",
+        ),
         Predicate::HasResidue => (
             "take the strings and the comments away and something is still there",
             "take the strings and the comments away and nothing is left but spaces",

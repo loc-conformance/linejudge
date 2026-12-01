@@ -17,6 +17,9 @@ New:
 - A byte order mark at the start of a case input is left out when the input is read, so the first
   line is judged by what comes after it. The copy of that line in `truth.txt` keeps the mark, and
   a copy that has lost it, or gained it, is refused.
+- The `continues-code` predicate: the line is in a doc string, and the last line of code before
+  its opener ends in an open bracket, a comma, or a backslash, comments left out. The string is
+  then a value the code goes on with, such as an argument.
 
 Fixes:
 
@@ -25,6 +28,9 @@ Fixes:
 
 Other:
 
+- The codestats dialect counts a doc string that continues code as code, which case 2100
+  witnesses. codestats 1.1.2 counts it as comment, so the record holds 2100 as a known failure for
+  that version.
 - codestats 1.1.2 declared, with its answers recorded over every case. It now passes 6115, so the
   record no longer holds it as a known failure.
 
