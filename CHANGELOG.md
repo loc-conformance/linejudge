@@ -6,9 +6,25 @@ New:
 
 - Case 1237: GNU assembly in a `.S` file, where the hash sign opens a comment and also begins a C
   preprocessor line such as `#include`.
-- The `continues-code` predicate: the line is in a doc string whose opener comes right after a line
-  of code ending in an open bracket, a comma, or a backslash, so the string is a value that code
-  goes on with, like an argument, and not documentation.
+- Case 1310: a Haskell operator spelled with two dashes, `-->`, opening a line before a block
+  comment.
+- Case 1330: a shell `#` inside a word, in `${path##*/}`, and another that starts a word after
+  code, before an apostrophe.
+- Case 8060: a C line holding only a form feed, which is blank.
+- A form feed is on the marker alphabet of `truth.txt`, so a line holding one keeps it under
+  itself, as a space or a tab does.
+- Case 8070: a C file whose first line, a comment, follows a UTF-8 byte order mark.
+- A byte order mark at the start of a case input is left out when the input is read, so the first
+  line is judged by what comes after it. The copy of that line in `truth.txt` keeps the mark, and
+  a copy that has lost it, or gained it, is refused.
+- The `continues-code` predicate: the line is in a doc string, and the last line of code before
+  its opener ends in an open bracket, a comma, or a backslash, comments left out. The string is
+  then a value the code goes on with, such as an argument.
+
+Fixes:
+
+- The overview's column heads part each tool's name from its version with a hidden comma, as NVDA
+  read `mezura v3.5.0` as `mezurav3.5.0`.
 
 Other:
 
