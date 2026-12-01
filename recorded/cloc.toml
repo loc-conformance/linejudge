@@ -665,6 +665,15 @@ same-as = "default"
 [answer.2100-triple_quoted_data_not_documentation.docstring-as-code]
 counted = { lines = 6, code = 6, comments = 0, blanks = 0 }
 
+[answer.2105-triple_quoted_data_after_a_trailing_comment.default]
+counted = { lines = 6, code = 5, comments = 1, blanks = 0 }
+
+[answer.2105-triple_quoted_data_after_a_trailing_comment.stripstr]
+same-as = "default"
+
+[answer.2105-triple_quoted_data_after_a_trailing_comment.docstring-as-code]
+counted = { lines = 6, code = 6, comments = 0, blanks = 0 }
+
 [answer.2110-here_string_holding_an_apostrophe.default]
 is-known-failure = true
 counted = { lines = 7, code = 4, comments = 3, blanks = 0 }

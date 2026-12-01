@@ -20,6 +20,8 @@ New:
 - The `continues-code` predicate: the line is in a doc string, and the last line of code before
   its opener ends in an open bracket, a comma, or a backslash, comments left out. The string is
   then a value the code goes on with, such as an argument.
+- Case 2105: a triple-quoted string that is an element of a list, opening the line after one that
+  ends in a comma and a comment.
 
 Fixes:
 

@@ -1,0 +1,5 @@
+trap = """
+a triple quoted string that is an element of a list, opening the line after one that ends in a
+comma and a comment, the way CPython's Lib/test/test_crossinterp.py lists its scripts. The string
+is data, as in case 2100. A counter that looks for the comma at the very end of the line finds the
+last letter of the comment there and reads a docstring"""

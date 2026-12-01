@@ -1,0 +1,12 @@
+scripts = [
+....... . .
+    '----',  # a syntax error
+    SssssZ.  Cccccccccccccccc
+    """if True:
+    SSSssssssss
+    pass""",
+ssssssssZZZ.
+]
+.
+print(scripts)
+..............

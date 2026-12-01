@@ -314,6 +314,12 @@ counted = { lines = 6, code = 5, comments = 0, extra = 1 }
 [answer.2100-triple_quoted_data_not_documentation.region]
 counted = { lines = 6, code = 6, comments = 0, blanks = 0 }
 
+[answer.2105-triple_quoted_data_after_a_trailing_comment.content]
+counted = { lines = 6, code = 5, comments = 0, extra = 1 }
+
+[answer.2105-triple_quoted_data_after_a_trailing_comment.region]
+counted = { lines = 6, code = 6, comments = 0, blanks = 0 }
+
 [answer.2110-here_string_holding_an_apostrophe.content]
 counted = { lines = 7, code = 5, comments = 2, extra = 0 }
 

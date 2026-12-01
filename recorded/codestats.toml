@@ -153,6 +153,13 @@ note = """
 the triple-quoted string opening the line after `data = (` counts as a docstring, so its three
 lines count as comments"""
 
+[answer.2105-triple_quoted_data_after_a_trailing_comment.default]
+is-known-failure = true
+counted = { lines = 6, code = 5, comments = 1, blanks = 0 }
+note = """
+the triple-quoted string opening the third line counts as a docstring, so that line counts as a
+comment"""
+
 [answer.2110-here_string_holding_an_apostrophe.default]
 counted = { lines = 7, code = 5, comments = 2, blanks = 0 }
 
